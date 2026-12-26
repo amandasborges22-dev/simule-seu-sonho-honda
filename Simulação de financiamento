@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#d90000">
+<title>Simule Seu Sonho Honda</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#111;
+ color:#fff;
+}
+header{
+ background:#d90000;
+ padding:22px 15px;
+ text-align:center;
+}
+header h1{margin:0;font-size:27px;font-weight:900}
+header p{margin:8px 0 0;font-size:14px}
+.hero{
+ background:linear-gradient(145deg,#242424,#080808);
+ padding:28px 18px;
+ text-align:center;
+}
+.hero img{
+ width:100%;
+ max-width:430px;
+ border-radius:14px;
+}
+.hero h2{font-size:25px;margin:18px 0 8px}
+.hero p{color:#ddd}
+main{
+ max-width:520px;
+ margin:20px auto;
+ padding:20px;
+}
+.card{
+ background:#fff;
+ color:#222;
+ border-radius:15px;
+ padding:22px;
+}
+.card h2{
+ text-align:center;
+ color:#d90000;
+ margin-top:0;
+}
+label{
+ display:block;
+ font-weight:bold;
+ margin:15px 0 7px;
+}
+input,select{
+ width:100%;
+ padding:14px;
+ border:1px solid #ccc;
+ border-radius:8px;
+ font-size:16px;
+ background:#fff;
+}
+button{
+ width:100%;
+ border:0;
+ border-radius:9px;
+ padding:16px;
+ margin-top:22px;
+ background:#d90000;
+ color:#fff;
+ font-size:17px;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:active{opacity:.8}
+.notice{
+ background:#fff4e5;
+ color:#674500;
+ border-radius:9px;
+ padding:13px;
+ font-size:12px;
+ line-height:1.5;
+ margin-top:18px;
+}
+footer{
+ text-align:center;
+ color:#bbb;
+ font-size:12px;
+ padding:20px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>SIMULE SEU SONHO HONDA</h1>
+<p>Sua próxima Honda pode estar mais perto!</p>
+</header>
+
+<section class="hero">
+<img
+src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=900"
+alt="Motocicleta em destaque">
+<h2>CONQUISTE SUA HONDA!</h2>
+<p>Preencha seus dados e solicite sua simulação.</p>
+</section>
+
+<main>
+<div class="card">
+<h2>FAÇA SUA SIMULAÇÃO</h2>
+
+<form id="formulario">
+
+<label>Nome completo</label>
+<input id="nome" type="text"
+placeholder="Digite seu nome completo" required>
+
+<label>WhatsApp / Telefone</label>
+<input id="telefone" type="tel"
+placeholder="(64) 99999-9999" required>
+
+<label>Valor de entrada (R$)</label>
+<input id="entrada" type="number"
+min="0" step="0.01"
+placeholder="Ex.: 3000" required>
+
+<label>Escolha sua moto Honda</label>
+<select id="modelo" required>
+<option value="">Selecione sua moto</option>
+<option>Pop 110i ES</option>
+<option>Biz 125</option>
+<option>Elite 125</option>
+<option>CG 160 Start</option>
+<option>CG 160 Fan</option>
+<option>CG 160 Titan</option>
+<option>CG 160 Cargo</option>
+<option>NXR 160 Bros</option>
+<option>XRE 190</option>
+<option>Sahara 300</option>
+<option>CB 300F Twister</option>
+<option>CB 500 Hornet</option>
+<option>Outra Honda</option>
+</select>
+
+<button type="submit">
+SOLICITAR SIMULAÇÃO PELO WHATSAPP
+</button>
+</form>
+
+<div class="notice">
+<strong>ATENÇÃO:</strong> Financiamento sujeito à análise de crédito e aprovação da financeira. Taxas, parcelas e condições poderão variar conforme o perfil do cliente. Simulação não representa aprovação de crédito.
+</div>
+</div>
+</main>
+
+<footer>
+SIMULE SEU SONHO HONDA<br>
+Atendimento pelo WhatsApp
+</footer>
+
+<script>
+document.getElementById("formulario")
+.addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const nome=document.getElementById("nome").value.trim();
+ const telefone=document.getElementById("telefone").value.trim();
+ const entrada=document.getElementById("entrada").value;
+ const modelo=document.getElementById("modelo").value;
+
+ const mensagem=
+ "Olá! Quero fazer uma simulação Honda.%0A%0A"+
+ "Nome: "+encodeURIComponent(nome)+"%0A"+
+ "WhatsApp: "+encodeURIComponent(telefone)+"%0A"+
+ "Entrada: R$ "+encodeURIComponent(entrada)+"%0A"+
+ "Modelo: "+encodeURIComponent(modelo)+"%0A%0A"+
+ "Aguardo atendimento!";
+
+ window.open(
+ "https://wa.me/5564981212150?text="+mensagem,
+ "_blank"
+ );
+});
+</script>
+
+</body>
+</html>
